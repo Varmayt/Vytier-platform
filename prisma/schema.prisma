@@ -1,0 +1,204 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  GUARDIAN
+  CAREGIVER
+  RECIPIENT
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+  COMPLETED
+  CANCELLED
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+model User {
+  id              String    @id @default(cuid())
+  clerkId         String    @unique
+  email           String    @unique
+  name            String
+  role            UserRole
+  avatarUrl       String?
+  phone           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  guardedRecipients     Recipient[]       @relation("GuardianRecipients")
+  sentInvitations       Invitation[]      @relation("SentInvitations")
+  caregiverProfile      CaregiverProfile?
+  careTeamMemberships   CareTeam[]
+  appointments          Appointment[]     @relation("CaregiverAppointments")
+  careNotes             CareNote[]
+  recipientProfile      Recipient?        @relation("RecipientUser")
+  notifications         Notification[]
+  emergencyContacts     EmergencyContact[]
+  sentMessages          Message[]         @relation("MessageSender")
+  receivedMessages      Message[]         @relation("MessageReceiver")
+}
+
+model CaregiverProfile {
+  id                  String    @id @default(cuid())
+  userId              String    @unique
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  yearsExperience     Int?
+  occupations         String[]
+  skills              String[]
+  certificates        String[]
+  ratePerHour         Float?
+  location            String?
+  specializedSkills   String[]
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model Recipient {
+  id                String    @id @default(cuid())
+  guardianId        String
+  guardian          User      @relation("GuardianRecipients", fields: [guardianId], references: [id])
+  linkedUserId      String?   @unique
+  linkedUser        User?     @relation("RecipientUser", fields: [linkedUserId], references: [id])
+  name              String
+  email             String?
+  dateOfBirth       DateTime?
+  healthConditions  String[]
+  address           String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  carePlans         CarePlan[]
+  careTeams         CareTeam[]
+  appointments      Appointment[]
+  careNotes         CareNote[]
+}
+
+model CarePlan {
+  id          String    @id @default(cuid())
+  recipientId String
+  recipient   Recipient @relation(fields: [recipientId], references: [id], onDelete: Cascade)
+  goal        String
+  tasks       Task[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Task {
+  id            String    @id @default(cuid())
+  carePlanId    String
+  carePlan      CarePlan  @relation(fields: [carePlanId], references: [id], onDelete: Cascade)
+  description   String
+  frequency     String
+  isCompleted   Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+}
+
+model CareTeam {
+  id          String    @id @default(cuid())
+  recipientId String
+  recipient   Recipient @relation(fields: [recipientId], references: [id], onDelete: Cascade)
+  caregiverId String
+  caregiver   User      @relation(fields: [caregiverId], references: [id])
+  createdAt   DateTime  @default(now())
+  @@unique([recipientId, caregiverId])
+}
+
+model Invitation {
+  id              String            @id @default(cuid())
+  senderId        String
+  sender          User              @relation("SentInvitations", fields: [senderId], references: [id])
+  recipientEmail  String
+  type            String
+  status          InvitationStatus  @default(PENDING)
+  metadata        Json?
+  token           String            @unique @default(cuid())
+  expiresAt       DateTime
+  createdAt       DateTime          @default(now())
+}
+
+model Availability {
+  id          String    @id @default(cuid())
+  caregiverId String
+  dayOfWeek   Int
+  startTime   String
+  endTime     String
+  isBlocked   Boolean   @default(false)
+  blockReason String?
+  createdAt   DateTime  @default(now())
+}
+
+model Appointment {
+  id            String              @id @default(cuid())
+  caregiverId   String
+  caregiver     User                @relation("CaregiverAppointments", fields: [caregiverId], references: [id])
+  recipientId   String
+  recipient     Recipient           @relation(fields: [recipientId], references: [id])
+  carePlanId    String?
+  scheduledAt   DateTime
+  durationMins  Int
+  status        AppointmentStatus   @default(PENDING)
+  notes         String?
+  clockInTime   DateTime?
+  clockOutTime  DateTime?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  careNotes     CareNote[]
+}
+
+model CareNote {
+  id              String        @id @default(cuid())
+  appointmentId   String
+  appointment     Appointment   @relation(fields: [appointmentId], references: [id])
+  caregiverId     String
+  caregiver       User          @relation(fields: [caregiverId], references: [id])
+  recipientId     String
+  recipient       Recipient     @relation(fields: [recipientId], references: [id])
+  summary         String
+  observations    String?
+  tasksCompleted  String[]
+  createdAt       DateTime      @default(now())
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  isRead    Boolean   @default(false)
+  link      String?
+  createdAt DateTime  @default(now())
+}
+
+model EmergencyContact {
+  id        String  @id @default(cuid())
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  phone     String
+  relation  String
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  senderId   String
+  sender     User     @relation("MessageSender", fields: [senderId], references: [id])
+  receiverId String
+  receiver   User     @relation("MessageReceiver", fields: [receiverId], references: [id])
+  content    String
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
