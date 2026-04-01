@@ -100,7 +100,7 @@ export default function SchedulingPage() {
   return (
     <div className="max-w-7xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-8 duration-1000 p-8 pt-4">
       {/* Header Section */}
-      <div className="bg-white p-10 rounded-[4rem] border border-slate-100 shadow-xl shadow-slate-200/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-10 relative overflow-hidden group">
+      <div className="bg-white p-10 rounded-[4rem] border border-slate-100 shadow-xl shadow-slate-200/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-10 relative overflow-hidden group"></div>
         <div className="absolute top-0 right-0 p-12 opacity-[0.015] pointer-events-none group-hover:scale-110 transition-transform"><Activity className="w-24 h-24" /></div>
         <div className="flex items-center gap-8">
           <div className="bg-blue-600/10 p-6 rounded-[2.5rem] shadow-inner ring-1 ring-blue-500/20 group-hover:scale-110 transition-transform duration-500">
