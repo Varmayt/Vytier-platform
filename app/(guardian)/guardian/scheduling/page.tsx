@@ -112,7 +112,7 @@ export default function SchedulingPage() {
           </div>
         </div>
         <Link href="/scheduling/book" className="contents">
-          <Button className="bg-blue-600 hover:bg-blue-700 h-16 px-10 rounded-[2.5rem] font-black text-white flex items-center gap-4 shadow-2xl shadow-blue-500/30 transition-all hover:-translate-y-1 active:scale-95 group">
+          <Button className="bg-blue-600 hover:bg-blue-700 h-16 px-10 rounded-[2.5rem] font-black text-white flex items-center gap-4 shadow-2xl shadow-blue-500/30 transition-all hover:-translate-y-1 active:scale-95 group">>
             <Plus className="w-7 h-7 group-hover:rotate-90 transition-transform" />
             Book Shift Node
           </Button>
@@ -131,7 +131,7 @@ export default function SchedulingPage() {
              No appointments logged. Initiate your first care coordination booking to populate the regional shift registry.
           </p>
           <Link href="/scheduling/book" className="contents">
-            <Button className="bg-slate-900 hover:bg-black h-16 px-12 rounded-3xl font-black text-xl text-white shadow-2xl shadow-slate-900/30 transition-all active:scale-95 group">
+            <Button className="bg-slate-900 hover:bg-black h-16 px-12 rounded-3xl font-black text-xl text-white shadow-2xl shadow-slate-900/30 transition-all active:scale-95 group">>
               Start Booking Wizard <ChevronRight className="w-6 h-6 ml-3 group-hover:translate-x-2 transition-transform" />
             </Button>
           </Link>
