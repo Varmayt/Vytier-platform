@@ -100,7 +100,7 @@ export default function SchedulingPage() {
   return (
     <div className="max-w-7xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-8 duration-1000 p-8 pt-4">
       {/* Header Section */}
-      <div className="bg-white p-10 rounded-[4rem] border border-slate-100 shadow-xl shadow-slate-200/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-10 relative overflow-hidden group"></div>
+      <div className="bg-white p-10 rounded-[4rem] border border-slate-100 shadow-xl shadow-slate-200/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-10 relative overflow-hidden group"><
         <div className="absolute top-0 right-0 p-12 opacity-[0.015] pointer-events-none group-hover:scale-110 transition-transform"><Activity className="w-24 h-24" /></div>
         <div className="flex items-center gap-8">
           <div className="bg-blue-600/10 p-6 rounded-[2.5rem] shadow-inner ring-1 ring-blue-500/20 group-hover:scale-110 transition-transform duration-500">
@@ -112,7 +112,7 @@ export default function SchedulingPage() {
           </div>
         </div>
         <Link href="/scheduling/book" className="contents">
-          <Button className="bg-blue-600 hover:bg-blue-700 h-16 px-10 rounded-[2.5rem] font-black text-white flex items-center gap-4 shadow-2xl shadow-blue-500/30 transition-all hover:-translate-y-1 active:scale-95 group">>
+          <Button className="bg-blue-600 hover:bg-blue-700 h-16 px-10 rounded-[2.5rem] font-black text-white flex items-center gap-4 shadow-2xl shadow-blue-500/30 transition-all hover:-translate-y-1 active:scale-95 group">
             <Plus className="w-7 h-7 group-hover:rotate-90 transition-transform" />
             Book Shift Node
           </Button>
@@ -131,7 +131,7 @@ export default function SchedulingPage() {
              No appointments logged. Initiate your first care coordination booking to populate the regional shift registry.
           </p>
           <Link href="/scheduling/book" className="contents">
-            <Button className="bg-slate-900 hover:bg-black h-16 px-12 rounded-3xl font-black text-xl text-white shadow-2xl shadow-slate-900/30 transition-all active:scale-95 group">>
+            <Button className="bg-slate-900 hover:bg-black h-16 px-12 rounded-3xl font-black text-xl text-white shadow-2xl shadow-slate-900/30 transition-all active:scale-95 group">
               Start Booking Wizard <ChevronRight className="w-6 h-6 ml-3 group-hover:translate-x-2 transition-transform" />
             </Button>
           </Link>
@@ -261,9 +261,9 @@ export default function SchedulingPage() {
         .scheduling-calendar .fc-col-header-cell { padding: 24px 0 !important; background: #fff; border: none !important; }
         .scheduling-calendar .fc-col-header-cell-cushion { font-size: 10px; font-weight: 900; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.2em; }
         .scheduling-calendar .fc-theme-standard td, .scheduling-calendar .fc-theme-standard th { border-color: #f1f5f9 !important; }
-        .scheduling-calendar .fc-scrollgrid { border: none !important; border-radius: 4rem !important; }
+        .scheduling-calendar .fc-scrollgrid { border: none !important; border-radius: 4rem !important; }>
         .scheduling-calendar .fc-daygrid-event { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
       `|}</style>
     </div>
   );
-}
+}>
